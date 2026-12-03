@@ -24,6 +24,16 @@ export default {
       return services({ request, env, ctx, params: {} });
     }
 
+    if (path === "/api/health") {
+      return json({
+        keys: Object.keys(env).sort(),
+        hasPassword: Boolean(env.ADMIN_PASSWORD),
+        hasSecret: Boolean(env.AUTH_SECRET),
+        hasDB: Boolean(env.DB),
+        hasAssets: Boolean(env.ASSETS),
+      });
+    }
+
     if (path.startsWith("/api/")) {
       return json({ error: "No encontrado." }, 404);
     }
