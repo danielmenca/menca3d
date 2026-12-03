@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MENCA.3D · Servicio técnico</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3f5;--panel:#fff;--ink:#14161a;--mute:#5f656d;--line:#d6d9de;--acc:#2547f5;--onacc:#fff;--gray:#a9a9a9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1114;--panel:#181b20;--ink:#eceef1;--mute:#9aa0a8;--line:#2a2e35;--acc:#8ea3ff;--onacc:#0f1114}}
+:root[data-theme="dark"]{--bg:#0f1114;--panel:#181b20;--ink:#eceef1;--mute:#9aa0a8;--line:#2a2e35;--acc:#8ea3ff;--onacc:#0f1114}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px 5vw;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{font-weight:800;letter-spacing:.14em;font-size:18px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;align-items:center}
+nav a{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s ease,color .2s ease,transform .2s ease}
+nav a:hover{transform:translateY(-1px)}
+nav a.icon{padding:8px 10px}
+nav a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1000px;margin:0 auto;padding:32px 5vw 60px}
+h1,h2{margin:0 0 12px;line-height:1.1}
+.hero{padding:40px 0 28px}
+.hero h1{font-size:clamp(44px,11vw,96px);font-weight:800;letter-spacing:.06em;animation:fadeUp .7s both}
+@supports(-webkit-background-clip:text){.hero h1{background:linear-gradient(100deg,var(--ink) 0%,var(--acc) 45%,var(--ink) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp .7s both,shine 10s linear infinite}}
+.hero p{max-width:46ch;color:var(--mute);font-size:18px;margin:0 0 16px;animation:fadeUp .7s .08s both}
+.hero .btns{animation:fadeUp .7s .24s both}
+.hero-note{display:inline-flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:11px 16px;margin:0 0 24px;font-size:15px;max-width:54ch;animation:fadeUp .7s .16s both}
+.hero-note strong{color:var(--acc)}
+.hero-note .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);flex:0 0 auto;animation:pulse 2s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--acc);opacity:1}70%{box-shadow:0 0 0 9px transparent;opacity:.85}100%{box-shadow:0 0 0 0 transparent;opacity:1}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:10px;font:600 15px Montserrat,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.pri:hover{box-shadow:0 8px 20px rgba(37,71,245,.35)}
+.btn svg{width:20px;height:20px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 36px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.tile:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(0,0,0,.1);border-color:var(--acc)}
+.tile svg{width:100%;height:auto;border-radius:10px;color:var(--ink);stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+.tile:hover svg{transform:scale(1.05)}
+.art{animation:floatIn .9s .12s both,floaty 7s ease-in-out 1s infinite}
+@keyframes floatIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+main>section:not([hidden]){animation:sectionIn .35s ease}
+@keyframes sectionIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.tile h3{margin:12px 0 4px;font-size:17px}
+.tile p{margin:0;color:var(--mute);font-size:14px}
+.list{columns:2 240px;gap:28px;padding:0;margin:12px 0 28px;list-style:none}
+.list li{padding:9px 0;border-bottom:1px solid var(--line);animation:fadeUp .5s both}
+.list li:nth-child(2){animation-delay:.05s}.list li:nth-child(3){animation-delay:.1s}.list li:nth-child(4){animation-delay:.15s}.list li:nth-child(5){animation-delay:.2s}.list li:nth-child(6){animation-delay:.25s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+table.p{width:100%;border-collapse:collapse}
+table.p td{padding:13px 4px;border-bottom:1px solid var(--line);transition:background .2s ease}
+table.p tr:hover td{background:rgba(127,127,127,.09)}
+table.p td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.add{display:flex;gap:10px;align-items:flex-end;margin-top:16px}
+.add label{flex:1}
+.row{display:grid;grid-template-columns:1fr 70px 110px 36px;gap:8px;align-items:center;margin-top:10px}
+.row .nm{font-weight:600;font-size:14px}
+.row button{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 18px}
+.tabs button{padding:10px 16px;border:0;background:none;color:var(--mute);font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.prow{display:grid;grid-template-columns:1fr 140px 36px;gap:8px;align-items:center;margin-top:10px}
+.prow input{margin-top:0}
+.prow button{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.mini{font-size:12px;color:var(--acc);background:none;border:0;cursor:pointer;padding:0;font-weight:600;text-align:left}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.gate{max-width:380px;margin:40px auto;text-align:center}
+.err{color:#d33;font-size:14px;min-height:20px;margin:8px 0 0}
+.pw{position:relative;display:block;margin-top:4px}
+.pw input{margin-top:0;padding-right:76px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--acc);font:600 12px Montserrat,system-ui,sans-serif;cursor:pointer;padding:7px 8px;border-radius:6px}
+.pw button:hover{color:var(--ink)}
+.pw button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#paper{background:#fff;color:#111;padding:36px 32px;border-radius:6px;border:1px solid var(--line);font-size:14px;overflow-x:auto}
+#paper .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+#paper .brand{font-weight:800;font-size:28px;letter-spacing:.12em;margin-top:18px}
+#paper .fx{text-align:right}
+#paper .fx b{letter-spacing:.3em;font-size:20px}
+.bar{background:#a9a9a9;padding:8px 12px;font-weight:600;color:#111}
+.cl{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #111}
+table.in{width:100%;border-collapse:collapse;margin-top:22px;min-width:420px}
+table.in th{background:#a9a9a9;padding:12px;letter-spacing:.2em;font-size:12px;color:#111}
+table.in td{border:1px solid #111;padding:12px;text-align:center;height:44px;letter-spacing:.08em}
+table.in td:first-child{text-transform:uppercase}
+.tot{display:flex;justify-content:flex-end;margin-top:14px}
+.tot b{background:#a9a9a9;padding:12px 28px;letter-spacing:.2em;font-size:12px}
+.tot span{min-width:130px;text-align:center;padding:10px;border-bottom:1px solid #111;letter-spacing:.1em}
+.ft{text-align:center;margin-top:36px;letter-spacing:.1em;font-size:13px;line-height:1.8}
+.ft::after{content:"";display:block;height:14px;background:#a9a9a9;margin:28px -32px -36px}
+footer{padding:24px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+@media print{.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}#paper{border:0}.reveal{opacity:1!important;transform:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}}
+@media(max-width:520px){.row{grid-template-columns:1fr 56px 90px 30px}.prow{grid-template-columns:1fr 90px 30px}}
+</style>
+</head>
+<body>
+<header class="noprint">
+  <a class="logo" href="#inicio">MENCA.3D</a>
+  <nav>
+    <a href="#inicio" data-v="inicio">Inicio</a>
+    <a href="#precios" data-v="precios">Precios</a>
+    <a class="icon" href="#facturas" data-v="facturas" aria-label="Facturas y precios" title="Facturas y precios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+  </nav>
+</header>
+<main>
+
+<section id="v-inicio">
+  <div class="hero">
+    <h1>MENCA.3D</h1>
+    <p>Servicio técnico de computación: instalación, limpieza, reparación y diagnóstico de PC y netbooks.</p>
+    <div class="hero-note"><span class="dot"></span>También se realizan <strong>presupuestos para armar computadoras</strong>.</div>
+    <div class="btns">
+      <a class="btn pri" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.4Z"/><path d="M9 8.500c0 3 3 6 6 6l1.500-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2Z" fill="currentColor"/></svg>Escribime por WhatsApp</a>
+      <a class="btn" href="https://www.instagram.com/_menca__/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor"/></svg>@_menca__</a>
+    </div>
+  </div>
+
+  <svg class="art" viewBox="0 0 800 260" role="img" aria-label="Computadora, monitor y netbook" style="width:100%;height:auto;display:block;border-radius:14px;margin:8px 0 28px"><rect width="800" height="260" fill="#12151b"/><rect x="40" y="235" width="720" height="4" rx="2" fill="#2b303b"/><rect x="60" y="40" width="110" height="195" rx="8" fill="#232832" stroke="#3a4150" stroke-width="3"/><circle cx="115" cy="90" r="28" fill="#12151b" stroke="#4cc9f0" stroke-width="3"/><circle cx="115" cy="90" r="8" fill="#4cc9f0"/><circle cx="115" cy="160" r="28" fill="#12151b" stroke="#f72585" stroke-width="3"/><circle cx="115" cy="160" r="8" fill="#f72585"/><rect x="90" y="205" width="50" height="6" rx="3" fill="#3a4150"/><rect x="225" y="30" width="330" height="185" rx="10" fill="#232832" stroke="#3a4150" stroke-width="3"/><rect x="238" y="43" width="304" height="159" rx="4" fill="#0d3b66"/><rect x="254" y="60" width="140" height="90" rx="4" fill="#1d4e89"/><rect x="254" y="60" width="140" height="14" fill="#2f6fba"/><path d="M268 94h90M268 108h70M268 122h100" stroke="#8fb8ff" stroke-width="4" stroke-linecap="round"/><rect x="410" y="60" width="116" height="60" rx="4" fill="#ffd166"/><path d="M425 100l20-25 20 18 18-12 25 19" stroke="#12151b" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M370 215v20M320 235h100" stroke="#3a4150" stroke-width="8" stroke-linecap="round"/><rect x="600" y="105" width="150" height="100" rx="6" fill="#232832" stroke="#3a4150" stroke-width="3"/><rect x="610" y="115" width="130" height="80" fill="#1d4e89"/><path d="M624 135h60M624 150h90M624 165h40" stroke="#8fb8ff" stroke-width="4" stroke-linecap="round"/><path d="M584 205h182l16 22H568Z" fill="#3a4150"/></svg>
+
+  <h2>Lo que trabajo</h2>
+  <div class="grid">
+    <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Gabinete de PC"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="32" y="8" width="36" height="54" rx="4" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><circle cx="50" cy="24" r="9" stroke="#4cc9f0" stroke-width="2"/><circle cx="50" cy="24" r="2.500" fill="#4cc9f0" stroke="none"/><circle cx="50" cy="46" r="9" stroke="#f72585" stroke-width="2"/><circle cx="50" cy="46" r="2.500" fill="#f72585" stroke="none"/></svg><h3>Computadoras</h3><p>Armado, puesta a punto y mejoras.</p></div>
+    <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Netbook"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="22" y="10" width="56" height="36" rx="3" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><rect x="26" y="14" width="48" height="28" fill="#1d4e89" stroke="none"/><path d="M30 20h20M30 26h30" stroke="#8fb8ff" stroke-width="2"/><path d="M10 52h80l-5 8H15Z" fill="#4a5263" stroke="none"/></svg><h3>Netbooks y notebooks</h3><p>Limpieza, sistema y reparación.</p></div>
+    <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Placa de video"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="8" y="14" width="84" height="34" rx="4" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><circle cx="34" cy="31" r="11" fill="#1b1f27" stroke="#4cc9f0" stroke-width="2"/><circle cx="66" cy="31" r="11" fill="#1b1f27" stroke="#4cc9f0" stroke-width="2"/><circle cx="34" cy="31" r="3" fill="#4cc9f0" stroke="none"/><circle cx="66" cy="31" r="3" fill="#4cc9f0" stroke="none"/><path d="M14 54h72" stroke="#ffd166" stroke-width="3"/></svg><h3>Placas de video</h3><p>Instalación, diagnóstico y limpieza.</p></div>
+    <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Fuente de poder"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="14" y="10" width="72" height="50" rx="4" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><circle cx="42" cy="35" r="16" fill="#1b1f27" stroke="#ffd166" stroke-width="2"/><path d="M42 21v28M28 35h28" stroke="#ffd166" stroke-width="2"/><path d="M68 22v26" stroke="#f72585" stroke-width="3"/><path d="M86 30h8M86 40h8" stroke="#4a5263" stroke-width="3"/></svg><h3>Fuentes</h3><p>Cambio y prueba de fuentes de poder.</p></div>
+  </div>
+
+  <h2>Servicios</h2>
+  <ul class="list" id="svcs"></ul>
+  <div class="btns">
+    <a class="btn" href="#precios">Ver precios</a>
+    <a class="btn pri" id="wa2" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </div>
+</section>
+
+<section id="v-precios" hidden>
+  <h1>Precios</h1>
+  <p class="hint" style="margin-bottom:16px">Valores de referencia. Pueden cambiar según el equipo.</p>
+  <div class="card"><table class="p" id="ptab"></table></div>
+  <a class="btn pri" id="wa3" target="_blank" rel="noopener">Pedir presupuesto</a>
+</section>
+
+<section id="v-facturas" hidden>
+  <div id="gate" class="gate card noprint">
+    <h2>Acceso privado</h2>
+    <p class="hint">Ingresá el código para crear facturas.</p>
+    <div style="margin-top:14px;text-align:left">
+      <label for="code">Código</label>
+      <span class="pw">
+        <input id="code" type="password" autocomplete="off">
+        <button type="button" id="togglePw" aria-label="Mostrar contraseña" title="Mostrar contraseña">Ver</button>
+      </span>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn pri" id="enter" style="width:100%;justify-content:center">Entrar</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs noprint" role="tablist">
+      <button type="button" class="on" data-tab="factura" id="tabFactura" role="tab" aria-selected="true">Factura</button>
+      <button type="button" data-tab="precios" id="tabPrecios" role="tab" aria-selected="false">Precios y servicios</button>
+    </div>
+    <div id="paneFactura">
+    <div class="card noprint">
+      <h2>Nueva factura</h2>
+      <div class="f">
+        <label>Nombre y apellido<input id="cn"></label>
+        <label>Teléfono<input id="ct"></label>
+        <label>Dirección<input id="ca"></label>
+        <label>N° de factura<input id="nn"></label>
+      </div>
+      <div class="add">
+        <label>Servicio realizado<select id="sel"></select></label>
+        <button class="btn pri" id="addb" title="Agregar a la factura">＋ Agregar</button>
+      </div>
+      <div id="rows"></div>
+      <p class="hint">Si cambiás el precio de un servicio de la lista, también se actualiza en Precios.</p>
+    </div>
+    <div class="btns noprint" style="margin-bottom:16px">
+      <button class="btn pri" id="print">Imprimir / guardar PDF</button>
+      <button class="btn" id="reset">Factura nueva</button>
+      <button class="btn" id="logout">Salir</button>
+    </div>
+    <div id="paper">
+      <div class="top"><div class="brand">MENCA.3D</div><div class="fx"><b>FACTURA</b><br><span id="pn" style="font-size:20px"></span><br><small id="pd"></small></div></div>
+      <div class="bar">INFORMACIÓN DE CONTACTO</div>
+      <div class="cl"><span id="pc"></span></div>
+      <div class="cl"><span id="pa"></span><span id="pt"></span></div>
+      <table class="in"><thead><tr><th style="width:56%">DESCRIPCIÓN</th><th>CANTIDAD</th><th>PRECIO</th></tr></thead><tbody id="pb"></tbody></table>
+      <div class="tot"><b>TOTAL</b><span id="ptot"></span></div>
+      <div class="ft">Tel. 1137989252<br>Jose Barros Pazos 3628 C, Villa Soldati</div>
+    </div>
+    </div>
+
+    <div id="panePrecios" hidden>
+      <div class="card noprint">
+        <h2>Precios y servicios</h2>
+        <p class="hint">Agregá servicios nuevos o cambiá los nombres y precios. Se guardan en el servidor y se actualizan en la sección Precios para todos los visitantes.</p>
+        <div class="f">
+          <label>Nombre del servicio<input id="newName" placeholder="Ej: Cambio de disco SSD"></label>
+          <label>Precio<input id="newPrice" type="number" min="0" step="100" placeholder="0"></label>
+        </div>
+        <div class="btns" style="margin-top:12px">
+          <button class="btn pri" id="addService" type="button">＋ Agregar servicio</button>
+        </div>
+        <div id="priceRows" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="noprint">MENCA.3D · Villa Soldati</footer>
+
+<script>
+var PHONE="5491137989252", API="/api", AUTH_STORE="menca_auth_v1";
+var AUTH_TOKEN="", AUTH_EXP=0;
+try{var st=JSON.parse(sessionStorage.getItem(AUTH_STORE)||"null");if(st&&st.token){AUTH_TOKEN=st.token;AUTH_EXP=Number(st.exp)||0}}catch(e){}
+var ok=!!(AUTH_TOKEN&&AUTH_EXP>Math.floor(Date.now()/1000));
+var DEF=[
+ {id:1,name:"Instalación de Windows",price:10000},
+ {id:2,name:"Instalación de Office",price:5000},
+ {id:3,name:"Mantenimiento y limpieza de PC",price:5000},
+ {id:4,name:"Mantenimiento y limpieza de netbook",price:5000},
+ {id:5,name:"Reparación",price:0},
+ {id:6,name:"Diagnóstico",price:0}];
+function $(s){return document.querySelector(s)}
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(n){return "$ "+Number(n||0).toLocaleString("es-AR")}
+var prices=ld("menca_prices_v1",DEF), inv=[];
+
+function saveCache(){sv("menca_prices_v1",prices)}
+function clearAuth(){AUTH_TOKEN="";AUTH_EXP=0;try{sessionStorage.removeItem(AUTH_STORE)}catch(e){}}
+function setAuth(t,e){AUTH_TOKEN=t;AUTH_EXP=Number(e)||0;try{sessionStorage.setItem(AUTH_STORE,JSON.stringify({token:AUTH_TOKEN,exp:AUTH_EXP}))}catch(e){}}
+async function api(path,opts){
+  opts=opts||{};
+  var headers=Object.assign({"Content-Type":"application/json"},opts.headers||{});
+  if(AUTH_TOKEN)headers.Authorization="Bearer "+AUTH_TOKEN;
+  opts.headers=headers;
+  var r=await fetch(path,opts);
+  if(r.status===401){clearAuth();ok=false;route();throw new Error("La sesión venció. Volvé a entrar.")}
+  if(!r.ok){var msg="No se pudo completar la operación.";try{var j=await r.json();if(j&&j.error)msg=j.error}catch(e){}throw new Error(msg)}
+  if(r.status===204)return null;
+  return r.json();
+}
+async function loadServices(){
+  try{
+    var list=await api(API+"/services");
+    if(Array.isArray(list)){prices=list;saveCache();fillSel();showPrices();if(!$("#panePrecios").hidden)drawPrices()}
+  }catch(e){}
+}
+var saveTimers={};
+function queueSave(id){
+  clearTimeout(saveTimers[id]);
+  saveTimers[id]=setTimeout(async function(){
+    var p=prices.filter(function(x){return String(x.id)===String(id)})[0];
+    if(!p)return;
+    try{await api(API+"/services",{method:"PATCH",body:JSON.stringify({id:p.id,name:p.name,price:p.price})})}catch(e){}
+  },600);
+}
+
+var wl="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hola, tengo una consulta...");
+["wa","wa2","wa3"].forEach(function(i){$("#"+i).href=wl});
+
+function showPrices(){
+  $("#svcs").innerHTML=prices.map(function(p){return "<li>"+esc(p.name)+"</li>"}).join("");
+  $("#ptab").innerHTML=prices.map(function(p){return "<tr><td>"+esc(p.name)+"</td><td>"+(p.price>0?money(p.price):"A consultar")+"</td></tr>"}).join("");
+}
+function fillSel(){
+  var cur=$("#sel").value;
+  $("#sel").innerHTML=prices.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+"</option>"}).join("")+'<option value="x">Otro (escribir a mano)</option>';
+  if(cur&&$("#sel").querySelector('option[value="'+cur+'"]'))$("#sel").value=cur;
+}
+function drawPrices(){
+  if(!prices.length){$("#priceRows").innerHTML='<p class="hint">No hay servicios cargados. Agregá el primero arriba.</p>';return}
+  $("#priceRows").innerHTML=prices.map(function(p,i){
+    return '<div class="prow"><input data-pi="'+i+'" data-pk="name" value="'+esc(p.name)+'" aria-label="Nombre del servicio"><input data-pi="'+i+'" data-pk="price" type="number" min="0" step="100" value="'+(Number(p.price)||0)+'" aria-label="Precio"><button type="button" data-pdel="'+i+'" title="Eliminar" aria-label="Eliminar">×</button></div>';
+  }).join("");
+}
+function showPrivateTab(tab){
+  var isPrices=tab==="precios";
+  $("#paneFactura").hidden=isPrices;
+  $("#panePrecios").hidden=!isPrices;
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    var on=b.dataset.tab===tab;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-selected",on?"true":"false");
+  });
+  if(isPrices)drawPrices();
+}
+function route(){
+  var h=(location.hash||"#inicio").slice(1);
+  if(["inicio","precios","facturas"].indexOf(h)<0)h="inicio";
+  ["inicio","precios","facturas"].forEach(function(v){$("#v-"+v).hidden=v!==h});
+  document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.v===h)});
+  if(h==="precios"||h==="inicio")showPrices();
+  if(h==="facturas"){$("#gate").hidden=ok;$("#app").hidden=!ok;if(ok){fillSel();draw()}}
+}
+window.addEventListener("hashchange",route);
+
+function hideCode(){
+  var i=$("#code"),b=$("#togglePw");
+  i.type="password";b.textContent="Ver";
+  b.setAttribute("aria-label","Mostrar contraseña");
+  b.title="Mostrar contraseña";
+}
+async function tryEnter(){
+  var code=$("#code").value.trim();
+  if(!code){$("#err").textContent="Ingresá el código.";return}
+  var btn=$("#enter");btn.disabled=true;$("#err").textContent="";
+  try{
+    var r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:code})});
+    if(r.status===401){$("#err").textContent="Código incorrecto. Probá de nuevo.";return}
+    if(!r.ok)throw new Error();
+    var d=await r.json();
+    if(!d||!d.token)throw new Error();
+    setAuth(d.token,d.exp);ok=true;
+    $("#code").value="";hideCode();route();loadServices();
+  }catch(e){
+    $("#err").textContent="No se pudo conectar. Revisá internet e intentá de nuevo.";
+  }finally{btn.disabled=false}
+}
+$("#enter").onclick=tryEnter;
+$("#code").onkeydown=function(e){if(e.key==="Enter")tryEnter()};
+$("#togglePw").onclick=function(){
+  var i=$("#code"),show=i.type==="password";
+  i.type=show?"text":"password";
+  this.textContent=show?"Ocultar":"Ver";
+  this.setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");
+  this.title=show?"Ocultar contraseña":"Mostrar contraseña";
+};
+
+function nextNum(){var n=ld("menca_next_v2",28);return String(n).padStart(4,"0")}
+function startNew(){inv=[];["cn","ct","ca"].forEach(function(i){$("#"+i).value=""});$("#nn").value=nextNum();draw()}
+$("#reset").onclick=function(){
+  var n=parseInt($("#nn").value,10);if(n)sv("menca_next_v2",n+1);startNew();
+};
+$("#print").onclick=function(){var n=parseInt($("#nn").value,10);if(n)sv("menca_next_v2",n+1);window.print()};
+
+$("#addb").onclick=function(){
+  var v=$("#sel").value;
+  if(v==="x")inv.push({name:"",custom:true,qty:1,price:0});
+  else{var p=prices.filter(function(x){return String(x.id)===v})[0];if(p)inv.push({name:p.name,id:p.id,qty:1,price:p.price})}
+  draw();
+};
+
+function draw(){
+  if(!$("#nn").value)$("#nn").value=nextNum();
+  $("#rows").innerHTML=inv.map(function(r,i){
+    var nm=r.custom?'<div><input data-i="'+i+'" data-k="name" value="'+esc(r.name)+'" placeholder="Descripción (ej: Memoria RAM 2GB DDR3)" aria-label="Descripción"><button class="mini" data-save="'+i+'">Guardar en Precios</button></div>':'<div class="nm">'+esc(r.name)+"</div>";
+    return '<div class="row">'+nm+'<input type="number" min="1" data-i="'+i+'" data-k="qty" value="'+r.qty+'" aria-label="Cantidad"><input type="number" min="0" data-i="'+i+'" data-k="price" value="'+r.price+'" aria-label="Precio"><button data-del="'+i+'" title="Quitar" aria-label="Quitar">×</button></div>';
+  }).join("");
+  preview();
+}
+function preview(){
+  $("#pn").textContent="N° "+($("#nn").value||"");
+  $("#pd").textContent=new Date().toLocaleDateString("es-AR");
+  $("#pc").textContent="Nombre y Apellido: "+($("#cn").value||"");
+  $("#pa").textContent="Dirección: "+($("#ca").value||"-");
+  $("#pt").textContent="Teléfono: "+($("#ct").value||"");
+  var t=0,h=inv.map(function(r){var s=(Number(r.qty)||0)*(Number(r.price)||0);t+=s;return "<tr><td>"+esc(r.name)+"</td><td>"+(Number(r.qty)||0)+"</td><td>"+money(s)+"</td></tr>"}).join("");
+  for(var i=inv.length;i<6;i++)h+="<tr><td></td><td></td><td></td></tr>";
+  $("#pb").innerHTML=h;$("#ptot").textContent=money(t);
+}
+$("#rows").addEventListener("input",function(e){
+  var i=e.target.dataset.i;if(i===undefined)return;
+  var r=inv[i],k=e.target.dataset.k;
+  if(k==="name")r.name=e.target.value;
+  else r[k]=Number(e.target.value)||0;
+  if(k==="price"&&r.id){
+    prices.forEach(function(p){if(String(p.id)===String(r.id))p.price=r.price});
+    saveCache();showPrices();queueSave(r.id);
+  }
+  preview();
+});
+$("#rows").addEventListener("click",async function(e){
+  var d=e.target.dataset;
+  if(d.del!==undefined){inv.splice(d.del,1);draw()}
+  if(d.save!==undefined){
+    var r=inv[d.save];if(!r||!r.name.trim())return;
+    try{
+      var item=await api(API+"/services",{method:"POST",body:JSON.stringify({name:r.name.trim(),price:r.price})});
+      prices.push(item);saveCache();
+      r.id=item.id;r.custom=false;fillSel();showPrices();draw();
+    }catch(err){alert(err.message||"No se pudo guardar en Precios.")}
+  }
+});
+$("#tabFactura").onclick=function(){showPrivateTab("factura")};
+$("#tabPrecios").onclick=function(){showPrivateTab("precios")};
+
+async function addService(){
+  var name=$("#newName").value.trim();
+  var price=Math.max(0,Number($("#newPrice").value)||0);
+  if(!name){$("#newName").focus();return}
+  var btn=$("#addService");btn.disabled=true;
+  try{
+    var item=await api(API+"/services",{method:"POST",body:JSON.stringify({name:name,price:price})});
+    prices.push(item);saveCache();
+    $("#newName").value="";$("#newPrice").value="";
+    drawPrices();fillSel();showPrices();$("#newName").focus();
+  }catch(e){alert(e.message||"No se pudo agregar el servicio.")}
+  finally{btn.disabled=false}
+}
+$("#addService").onclick=addService;
+["newName","newPrice"].forEach(function(id){
+  $("#"+id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addService()}});
+});
+$("#priceRows").addEventListener("input",function(e){
+  var i=e.target.dataset.pi;if(i===undefined)return;
+  var p=prices[i],k=e.target.dataset.pk;if(!p)return;
+  if(k==="name")p.name=e.target.value;
+  else p.price=Math.max(0,Number(e.target.value)||0);
+  saveCache();fillSel();showPrices();queueSave(p.id);
+});
+$("#priceRows").addEventListener("click",async function(e){
+  var i=e.target.dataset.pdel;if(i===undefined)return;
+  var p=prices[i];if(!p)return;
+  if(!confirm('¿Eliminar "'+p.name+'"? Se va a quitar de la lista de precios.'))return;
+  try{
+    await api(API+"/services?id="+encodeURIComponent(p.id),{method:"DELETE"});
+    prices=prices.filter(function(x){return String(x.id)!==String(p.id)});
+    saveCache();drawPrices();fillSel();showPrices();
+  }catch(err){alert(err.message||"No se pudo eliminar el servicio.")}
+});
+
+["cn","ct","ca","nn"].forEach(function(i){$("#"+i).addEventListener("input",preview)});
+
+function setupReveal(){
+  var els=[].slice.call(document.querySelectorAll(".tile,.card,#v-inicio>h2,#v-precios>h1,#v-precios .hint"));
+  if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+    els.forEach(function(el){el.classList.add("reveal","in")});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}
+    });
+  },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(el,i){
+    el.classList.add("reveal");
+    el.style.transitionDelay=(i%6)*70+"ms";
+    io.observe(el);
+  });
+}
+setupReveal();
+
+$("#logout").onclick=function(){
+  ok=false;clearAuth();
+  $("#code").value="";hideCode();
+  showPrivateTab("factura");
+  location.hash="#facturas";
+  route();
+};
+
+route();
+loadServices();
+</script>
+</body>
+</html>
