@@ -21,6 +21,8 @@ Sitio de MENCA.3D con facturas, precios compartidos y panel privado.
 
 La base crea sola la tabla `services` la primera vez que se abre el sitio.
 
+Las claves `ADMIN_PASSWORD` y `AUTH_SECRET` se guardan como **Secret** en Cloudflare, nunca en el repositorio.
+
 ## Uso
 
 - Público: `https://menca.online/#precios`
