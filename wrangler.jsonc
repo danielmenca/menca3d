@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "menca3d",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-03",
+  "keep_vars": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "menca3d",
+      "database_id": "47f37184-3531-45ad-968a-03ca47e2216e"
+    }
+  ]
+}

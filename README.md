@@ -5,26 +5,21 @@ Sitio de MENCA.3D con facturas, precios compartidos y panel privado.
 ## Estructura
 
 - `public/index.html`: el sitio completo (público + panel privado).
+- `src/index.js`: Worker que atiende `/api/*` y sirve el sitio.
 - `functions/api/login.js`: valida la clave del panel en el servidor.
 - `functions/api/services.js`: lee y guarda los precios en Cloudflare D1.
+- `wrangler.jsonc`: configuración del Worker, los archivos estáticos y la base D1.
 
-## Publicar en Cloudflare Pages
+## Publicar en Cloudflare Workers
 
-1. Crear cuenta en [Cloudflare](https://dash.cloudflare.com/sign-up).
-2. **Add a site** → `menca.online` → plan **Free**.
-3. Cloudflare muestra dos nombres de servidor (nameservers). Cambiarlos en Hostinger, en la sección de DNS del dominio.
-4. En **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-5. Elegir el repositorio `danielmenca/menca3d`, rama `main`.
-6. Build command: vacío. Build output directory: `public`.
-7. Crear una base **D1** llamada `menca3d`.
-8. En el proyecto de Pages → **Settings** → **Functions** → **D1 database bindings**:
-   - Variable name: `DB`
-   - Database: `menca3d`
-9. En **Settings** → **Environment variables**, agregar:
+1. La base **D1** `menca3d` ya está conectada en `wrangler.jsonc`.
+2. Subir los cambios a GitHub. El proyecto de **Workers & Pages** conectado al repositorio los publica solo.
+3. En el Worker → **Settings → Variables and Secrets**, agregar como **Secret**:
    - `ADMIN_PASSWORD`: la clave del panel.
    - `AUTH_SECRET`: una cadena larga y aleatoria.
-10. Redeploy.
-11. En **Custom domains**, agregar `menca.online` y `www.menca.online`.
+4. En **Settings → Domains & Routes**, agregar el dominio `menca.online` y `www.menca.online`.
+
+La base crea sola la tabla `services` la primera vez que se abre el sitio.
 
 ## Uso
 

@@ -1,12 +1,14 @@
 {
   "name": "menca3d",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "description": "MENCA.3D - sitio, facturas y precios compartidos",
   "engines": {
     "node": ">=18"
   },
-  "dependencies": {
-    "@netlify/blobs": "^8.1.0"
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
   }
 }
