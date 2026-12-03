@@ -5,6 +5,7 @@ const DEFAULTS = [
   { id: 4, name: "Mantenimiento y limpieza de netbook", price: 5000 },
   { id: 5, name: "Reparación", price: 0 },
   { id: 6, name: "Diagnóstico", price: 0 },
+  { id: 7, name: "Copia de archivos personales", price: 0 },
 ];
 
 const json = (data, status = 200) =>

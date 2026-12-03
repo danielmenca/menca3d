@@ -124,7 +124,7 @@ footer{padding:24px 5vw;border-top:1px solid var(--line);color:var(--mute);font-
 <section id="v-inicio">
   <div class="hero">
     <h1>MENCA.3D</h1>
-    <p>Servicio técnico de computación: instalación, limpieza, reparación y diagnóstico de PC y netbooks.</p>
+    <p>Servicio técnico de computación: instalación, limpieza, reparación, diagnóstico de PC y netbooks, y copia de archivos personales.</p>
     <div class="hero-note"><span class="dot"></span>También se realizan <strong>presupuestos para armar computadoras</strong>.</div>
     <div class="btns">
       <a class="btn pri" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.4Z"/><path d="M9 8.500c0 3 3 6 6 6l1.500-1.500-2-1-1 .8c-1-.4-2-1.400-2.400-2.400l.8-1-1-2Z" fill="currentColor"/></svg>Escribime por WhatsApp</a>
@@ -140,6 +140,7 @@ footer{padding:24px 5vw;border-top:1px solid var(--line);color:var(--mute);font-
     <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Netbook"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="22" y="10" width="56" height="36" rx="3" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><rect x="26" y="14" width="48" height="28" fill="#1d4e89" stroke="none"/><path d="M30 20h20M30 26h30" stroke="#8fb8ff" stroke-width="2"/><path d="M10 52h80l-5 8H15Z" fill="#4a5263" stroke="none"/></svg><h3>Netbooks y notebooks</h3><p>Limpieza, sistema y reparación.</p></div>
     <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Placa de video"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="8" y="14" width="84" height="34" rx="4" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><circle cx="34" cy="31" r="11" fill="#1b1f27" stroke="#4cc9f0" stroke-width="2"/><circle cx="66" cy="31" r="11" fill="#1b1f27" stroke="#4cc9f0" stroke-width="2"/><circle cx="34" cy="31" r="3" fill="#4cc9f0" stroke="none"/><circle cx="66" cy="31" r="3" fill="#4cc9f0" stroke="none"/><path d="M14 54h72" stroke="#ffd166" stroke-width="3"/></svg><h3>Placas de video</h3><p>Instalación, diagnóstico y limpieza.</p></div>
     <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Fuente de poder"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><rect x="14" y="10" width="72" height="50" rx="4" fill="#2b303b" stroke="#4a5263" stroke-width="2"/><circle cx="42" cy="35" r="16" fill="#1b1f27" stroke="#ffd166" stroke-width="2"/><path d="M42 21v28M28 35h28" stroke="#ffd166" stroke-width="2"/><path d="M68 22v26" stroke="#f72585" stroke-width="3"/><path d="M86 30h8M86 40h8" stroke="#4a5263" stroke-width="3"/></svg><h3>Fuentes</h3><p>Cambio y prueba de fuentes de poder.</p></div>
+    <div class="tile"><svg viewBox="0 0 100 70" role="img" aria-label="Copia de archivos personales"><rect width="100" height="70" rx="8" fill="#1b1f27" stroke="none"/><path d="M22 19h20l6 6h30v31H22Z" fill="#2b303b" stroke="#4a5263" stroke-width="2" stroke-linejoin="round"/><path d="M33 39l7 7 15-16" fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Copia de archivos personales</h3><p>Respaldo de fotos, documentos y archivos importantes.</p></div>
   </div>
 
   <h2>Servicios</h2>
@@ -212,7 +213,7 @@ footer{padding:24px 5vw;border-top:1px solid var(--line);color:var(--mute);font-
     <div id="panePrecios" hidden>
       <div class="card noprint">
         <h2>Precios y servicios</h2>
-        <p class="hint">Agregá servicios nuevos o cambiá los nombres y precios. Se guardan en el servidor y se actualizan en la sección Precios para todos los visitantes.</p>
+        <p class="hint">Agregá servicios nuevos o cambiá los nombres y precios. Se guardan solos en el servidor, y también podés tocar <strong>Guardar cambios</strong> para confirmar.</p>
         <div class="f">
           <label>Nombre del servicio<input id="newName" placeholder="Ej: Cambio de disco SSD"></label>
           <label>Precio<input id="newPrice" type="number" min="0" step="100" placeholder="0"></label>
@@ -221,6 +222,10 @@ footer{padding:24px 5vw;border-top:1px solid var(--line);color:var(--mute);font-
           <button class="btn pri" id="addService" type="button">＋ Agregar servicio</button>
         </div>
         <div id="priceRows" style="margin-top:18px"></div>
+        <div class="btns" style="margin-top:16px;align-items:center">
+          <button class="btn pri" id="savePrices" type="button">Guardar cambios</button>
+          <span class="hint" id="saveState" role="status" style="margin:0"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -239,7 +244,8 @@ var DEF=[
  {id:3,name:"Mantenimiento y limpieza de PC",price:5000},
  {id:4,name:"Mantenimiento y limpieza de netbook",price:5000},
  {id:5,name:"Reparación",price:0},
- {id:6,name:"Diagnóstico",price:0}];
+ {id:6,name:"Diagnóstico",price:0},
+ {id:7,name:"Copia de archivos personales",price:0}];
 function $(s){return document.querySelector(s)}
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -267,13 +273,37 @@ async function loadServices(){
     if(Array.isArray(list)){prices=list;saveCache();fillSel();showPrices();if(!$("#panePrecios").hidden)drawPrices()}
   }catch(e){}
 }
-var saveTimers={};
+var saveTimers={},saveStateTimer=0;
+function saveMsg(text,ms){
+  var el=$("#saveState");if(!el)return;
+  el.textContent=text;clearTimeout(saveStateTimer);
+  if(ms)saveStateTimer=setTimeout(function(){if(el.textContent===text)el.textContent=""},ms);
+}
+async function saveAllPrices(){
+  var btn=$("#savePrices");if(!btn)return;
+  Object.keys(saveTimers).forEach(function(id){clearTimeout(saveTimers[id])});
+  btn.disabled=true;saveMsg("Guardando...");
+  try{
+    for(var i=0;i<prices.length;i++){
+      var p=prices[i];
+      await api(API+"/services",{method:"PATCH",body:JSON.stringify({id:p.id,name:p.name,price:p.price})});
+    }
+    saveMsg("Guardado ✓",4000);
+  }catch(e){saveMsg(e.message||"No se pudo guardar. Probá de nuevo.",8000)}
+  finally{btn.disabled=false}
+}
+$("#savePrices").onclick=saveAllPrices;
 function queueSave(id){
   clearTimeout(saveTimers[id]);
   saveTimers[id]=setTimeout(async function(){
     var p=prices.filter(function(x){return String(x.id)===String(id)})[0];
     if(!p)return;
-    try{await api(API+"/services",{method:"PATCH",body:JSON.stringify({id:p.id,name:p.name,price:p.price})})}catch(e){}
+    try{
+      await api(API+"/services",{method:"PATCH",body:JSON.stringify({id:p.id,name:p.name,price:p.price})});
+      saveMsg("Guardado ✓",2500);
+    }catch(e){
+      saveMsg("No se pudo guardar. Tocá Guardar cambios.",6000);
+    }
   },600);
 }
 
